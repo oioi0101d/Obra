@@ -1,367 +1,564 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OBRASLINE</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ObrasLine — Gestão de Obras</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --border: #334155;
+    }
 
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  font-family:Arial,sans-serif;
-  background:#101318;
-  color:#f4f4f4;
-  min-height:100vh;
-}
-button,input{font:inherit}
-button{cursor:pointer;border:0}
-.orange{color:#ff8a24}
-#auth{
-  min-height:100vh;
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  padding:20px;
-}
-.auth-box{
-  width:100%;
-  max-width:390px;
-  background:#1b2028;
-  padding:30px;
-  border-radius:16px;
-  border:1px solid #343b46;
-}
-.logo{
-  font-size:30px;
-  font-weight:900;
-  text-align:center;
-  margin-bottom:8px;
-}
-.subtitle{
-  text-align:center;
-  color:#9da5b1;
-  margin-bottom:25px;
-}
-.auth-box h2{margin:18px 0 12px}
-input{
-  width:100%;
-  padding:13px;
-  background:#101318;
-  border:1px solid #424b58;
-  border-radius:8px;
-  color:white;
-  outline:none;
-  margin-bottom:10px;
-}
-input:focus{border-color:#ff8a24}
-.main-btn{
-  width:100%;
-  padding:13px;
-  border-radius:8px;
-  background:#ff8a24;
-  color:#171717;
-  font-weight:bold;
-}
-.main-btn:hover{background:#ffa34f}
-.message{
-  color:#ffad62;
-  font-size:13px;
-  margin-top:10px;
-  min-height:18px;
-}
-#app{display:none}
-header{
-  background:#1b2028;
-  border-bottom:1px solid #343b46;
-  padding:17px 22px;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-header .logo{font-size:23px}
-.user-info{color:#aab2bf;font-size:13px}
-.layout{display:flex;min-height:calc(100vh - 65px)}
-nav{
-  width:220px;
-  background:#171b22;
-  padding:18px 12px;
-  flex-shrink:0;
-}
-nav button{
-  width:100%;
-  text-align:left;
-  padding:13px;
-  margin-bottom:5px;
-  border-radius:7px;
-  background:transparent;
-  color:#c4cad3;
-}
-nav button:hover,nav button.active{
-  background:#303640;
-  color:#ff9a3d;
-}
-main{padding:25px;width:100%;min-width:0}
-h1{font-size:25px;margin-bottom:8px}
-.description{color:#9da5b1;margin-bottom:24px}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
-  gap:15px;
-}
-.card{
-  background:#1b2028;
-  border:1px solid #343b46;
-  padding:20px;
-  border-radius:12px;
-}
-.card h3{color:#aab2bf;font-size:14px;margin-bottom:12px}
-.card strong{font-size:25px;color:#ff9a3d}
-.panel{
-  background:#1b2028;
-  border:1px solid #343b46;
-  border-radius:12px;
-  padding:20px;
-  margin-top:20px;
-}
-.panel h2{font-size:18px;margin-bottom:15px}
-.admin-item{
-  padding:13px;
-  border-bottom:1px solid #343b46;
-  display:flex;
-  justify-content:space-between;
-  gap:10px;
-}
-.tag{
-  color:#ffad62;
-  font-size:12px;
-}
-.logout{
-  background:#3a2525;
-  color:#ffaaaa;
-  padding:9px 13px;
-  border-radius:7px;
-}
-.mobile-menu{display:none}
-@media(max-width:700px){
-  .layout{display:block}
-  nav{
-    width:100%;
-    display:flex;
-    overflow-x:auto;
-    padding:9px;
-  }
-  nav button{
-    width:auto;
-    white-space:nowrap;
-    margin:0 4px;
-  }
-  main{padding:18px}
-}
-</style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn, button {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .tab-btn.active, button.primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: var(--accent-hover);
+    }
+
+    button.danger {
+      background: transparent;
+      color: #fca5a5;
+      border-color: #7f1d1d;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--accent);
+    }
+
+    .list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      min-height: 20px;
+    }
+
+    .status.ok { color: var(--success); }
+    .status.err { color: #fca5a5; }
+    .hidden { display: none; }
+  </style>
 </head>
-
 <body>
-
-<section id="auth">
-  <div class="auth-box">
-    <div class="logo"><span class="orange">OBRAS</span>LINE</div>
-    <p class="subtitle">Sistema de gerenciamento</p>
-
-    <h2>Entrar</h2>
-    <input id="loginName" placeholder="Digite seu nome" autocomplete="name">
-    <button class="main-btn" onclick="login()">ENTRAR</button>
-
-    <h2>Criar cadastro</h2>
-    <input id="registerName" placeholder="Digite seu nome" autocomplete="name">
-    <button class="main-btn" onclick="register()">CADASTRAR</button>
-
-    <p class="message" id="authMessage"></p>
-  </div>
-</section>
-
-<section id="app">
-  <header>
-    <div class="logo"><span class="orange">OBRAS</span>LINE</div>
-    <div>
-      <span class="user-info" id="userInfo"></span>
-      <button class="logout" onclick="logout()">Sair</button>
+  <div class="container">
+    <div class="brand">
+      <div>
+        <div class="brand-title">🏗️ ObrasLine</div>
+        <div class="muted">Acesso por nome cadastrado em qualquer celular</div>
+      </div>
+      <div id="userBar" class="hidden">
+        <span id="currentUserLabel" class="muted" style="margin-right: 8px;"></span>
+        <button id="logoutBtn">Sair</button>
+      </div>
     </div>
-  </header>
 
-  <div class="layout">
-    <nav id="navigation">
-      <button class="active" onclick="showPage('inicio',this)">Início</button>
-      <button onclick="showPage('admins',this)">Administradores</button>
-      <button onclick="showPage('funcionarios',this)">Funcionários</button>
-      <button onclick="showPage('produtos',this)">Produtos e estoque</button>
-      <button onclick="showPage('agenda',this)">Agenda</button>
-      <button onclick="showPage('folha',this)">Folha de pagamento</button>
-      <button onclick="showPage('financeiro',this)">Financeiro</button>
-      <button onclick="showPage('avaliacoes',this)">Avaliações</button>
-      <button onclick="showPage('relatorios',this)">Relatórios</button>
-    </nav>
-
-    <main id="content"></main>
-  </div>
-</section>
-
-<script>
-const STORAGE_KEY = "obrasline_admins";
-
-function getAdmins(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if(Array.isArray(saved)) return saved;
-  }catch(e){}
-  return ["Torres"];
-}
-
-function saveAdmins(admins){
-  localStorage.setItem(STORAGE_KEY,JSON.stringify(admins));
-}
-
-if(!getAdmins().some(n => n.toLowerCase() === "torres")){
-  saveAdmins([...getAdmins(),"Torres"]);
-}
-
-let currentUser = null;
-
-function showMessage(text){
-  document.getElementById("authMessage").textContent = text;
-}
-
-function register(){
-  const input = document.getElementById("registerName");
-  const name = input.value.trim();
-
-  if(!name){
-    showMessage("Digite seu nome para se cadastrar.");
-    return;
-  }
-
-  if(name.length > 40){
-    showMessage("O nome deve ter até 40 caracteres.");
-    return;
-  }
-
-  const admins = getAdmins();
-
-  if(admins.some(n => n.toLowerCase() === name.toLowerCase())){
-    showMessage("Esse nome já está cadastrado. Faça login.");
-    return;
-  }
-
-  admins.push(name);
-  saveAdmins(admins);
-
-  input.value = "";
-  showMessage("Cadastro realizado! Agora entre com seu nome.");
-}
-
-function login(){
-  const name = document.getElementById("loginName").value.trim();
-
-  if(!name){
-    showMessage("Digite seu nome.");
-    return;
-  }
-
-  const user = getAdmins().find(
-    n => n.toLowerCase() === name.toLowerCase()
-  );
-
-  if(!user){
-    showMessage("Nome não cadastrado. Faça seu cadastro primeiro.");
-    return;
-  }
-
-  currentUser = user;
-  document.getElementById("auth").style.display = "none";
-  document.getElementById("app").style.display = "block";
-
-  const isOwner = user.toLowerCase() === "torres";
-  document.getElementById("userInfo").textContent =
-    user + (isOwner ? " • ADM PRINCIPAL" : " • ADMINISTRADOR");
-
-  showPage("inicio",document.querySelector("nav button"));
-}
-
-function logout(){
-  currentUser = null;
-  document.getElementById("app").style.display = "none";
-  document.getElementById("auth").style.display = "flex";
-  document.getElementById("loginName").value = "";
-  showMessage("");
-}
-
-function showPage(page,button){
-  document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
-  if(button) button.classList.add("active");
-
-  const content = document.getElementById("content");
-
-  const pages = {
-    inicio: `
-      <h1>Bem-vindo ao <span class="orange">OBRASLINE</span></h1>
-      <p class="description">Painel de gerenciamento da empresa.</p>
-      <div class="cards">
-        <div class="card"><h3>Administradores</h3><strong>${getAdmins().length}</strong></div>
-        <div class="card"><h3>Funcionários</h3><strong>0</strong></div>
-        <div class="card"><h3>Produtos</h3><strong>0</strong></div>
-        <div class="card"><h3>Estoque</h3><strong>0</strong></div>
+    <!-- Tela de Cadastro / Login -->
+    <div id="authSection" class="card">
+      <div class="tabs">
+        <button id="tabLogin" class="tab-btn active" type="button">Entrar</button>
+        <button id="tabRegister" class="tab-btn" type="button">Cadastrar Nome</button>
       </div>
-      <div class="panel">
-        <h2>OBRASLINE</h2>
-        Sistema iniciado. Selecione uma seção no menu para continuar.
-      </div>
-    `,
 
-    admins: `
-      <h1>Administradores</h1>
-      <p class="description">Pessoas cadastradas no sistema.</p>
-      <div class="panel">
-        <h2>Lista de administradores</h2>
-        ${getAdmins().map(n=>`
-          <div class="admin-item">
-            <span>${escapeHTML(n)}</span>
-            <span class="tag">${n.toLowerCase()==="torres"?"ADM PRINCIPAL":"ADMINISTRADOR"}</span>
-          </div>
-        `).join("")}
-      </div>
-    `,
+      <form id="loginForm">
+        <h2 style="margin-bottom: 8px;">Entrar com nome cadastrado</h2>
+        <p class="muted" style="margin-bottom: 12px;">Digite o mesmo nome usado no cadastro para abrir seus dados em qualquer celular.</p>
+        <div class="form-grid">
+          <input id="loginName" type="text" placeholder="Ex.: João Silva" required />
+          <button class="primary" type="submit">Entrar</button>
+        </div>
+      </form>
 
-    funcionarios: section("Funcionários","Gerenciamento de funcionários da empresa."),
-    produtos: section("Produtos e estoque","Cadastro de produtos e controle de estoque."),
-    agenda: section("Agenda","Organização de compromissos e horários."),
-    folha: section("Folha de pagamento","Controle de pagamentos dos funcionários."),
-    financeiro: section("Financeiro","Controle financeiro da empresa."),
-    avaliacoes: section("Avaliações","Avaliações e opiniões dos clientes."),
-    relatorios: section("Relatórios","Relatórios e informações da empresa.")
-  };
+      <form id="registerForm" class="hidden">
+        <h2 style="margin-bottom: 8px;">Criar novo acesso zerado</h2>
+        <p class="muted" style="margin-bottom: 12px;">Começa 100% zerado, sem produtos, funcionários ou gastos fictícios.</p>
+        <div class="form-grid">
+          <input id="registerName" type="text" placeholder="Seu nome completo ou empresa" required />
+          <button class="primary" type="submit">Cadastrar</button>
+        </div>
+      </form>
 
-  content.innerHTML = pages[page] || pages.inicio;
-}
-
-function section(title,description){
-  return `
-    <h1>${title}</h1>
-    <p class="description">${description}</p>
-    <div class="panel">
-      <h2>${title}</h2>
-      <p>Esta seção está preparada para receber suas funções.</p>
+      <div id="authStatus" class="status"></div>
     </div>
-  `;
-}
 
-function escapeHTML(value){
-  return String(value).replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-  })[c]);
-}
-</script>
+    <!-- Painel Principal -->
+    <div id="appSection" class="hidden">
+      <div class="stats">
+        <div class="stat-box">
+          <div class="muted">Total de Gastos</div>
+          <div id="statGastos" class="stat-value">R$ 0,00</div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">Produtos / Materiais</div>
+          <div id="statProdutos" class="stat-value">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="muted">Funcionários</div>
+          <div id="statFuncionarios" class="stat-value">0</div>
+        </div>
+      </div>
 
+      <div class="tabs">
+        <button class="tab-btn app-tab active" data-panel="gastosPanel" type="button">Gastos</button>
+        <button class="tab-btn app-tab" data-panel="produtosPanel" type="button">Produtos</button>
+        <button class="tab-btn app-tab" data-panel="funcionariosPanel" type="button">Funcionários</button>
+      </div>
+
+      <!-- Gastos -->
+      <div id="gastosPanel" class="card panel">
+        <h3 style="margin-bottom: 10px;">Registrar Gasto</h3>
+        <form id="gastoForm" class="form-grid">
+          <input id="gastoDesc" type="text" placeholder="Descrição (ex.: Frete, Diária)" required />
+          <input id="gastoValor" type="number" step="0.01" min="0" placeholder="Valor (ex.: 150.00)" required />
+          <button class="primary" type="submit">Adicionar Gasto</button>
+        </form>
+        <div id="gastosList" class="list"></div>
+      </div>
+
+      <!-- Produtos -->
+      <div id="produtosPanel" class="card panel hidden">
+        <h3 style="margin-bottom: 10px;">Cadastrar Produto / Material</h3>
+        <form id="produtoForm" class="form-grid">
+          <input id="produtoNome" type="text" placeholder="Nome do produto" required />
+          <input id="produtoQtd" type="number" min="0" placeholder="Quantidade" required />
+          <button class="primary" type="submit">Adicionar Produto</button>
+        </form>
+        <div id="produtosList" class="list"></div>
+      </div>
+
+      <!-- Funcionários -->
+      <div id="funcionariosPanel" class="card panel hidden">
+        <h3 style="margin-bottom: 10px;">Cadastrar Funcionário</h3>
+        <form id="funcionarioForm" class="form-grid">
+          <input id="funcNome" type="text" placeholder="Nome do funcionário" required />
+          <input id="funcCargo" type="text" placeholder="Função / Cargo" required />
+          <button class="primary" type="submit">Adicionar Funcionário</button>
+        </form>
+        <div id="funcionariosList" class="list"></div>
+      </div>
+
+      <div id="appStatus" class="status"></div>
+    </div>
+  </div>
+
+  <script>
+    // Banco de dados online gratuito (JSONBin / KV) via backend próprio ou endpoint configurado
+    // Para sincronizar entre celulares diferentes, conecte uma URL de API/KV em CLOUD_API_URL.
+    const CLOUD_API_URL = ""; // Ex.: "https://sua-api.exemplo.com/obrasline"
+    const LOCAL_DB_KEY = "obrasline_cloud_mirror_v1";
+    const SESSION_KEY = "obrasline_active_user_v1";
+
+    let currentUser = null;
+    let userData = { gastos: [], produtos: [], funcionarios: [] };
+
+    function normalizeName(name) {
+      return name.trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function readLocalDB() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function writeLocalDB(db) {
+      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(db));
+    }
+
+    async function fetchUserFromCloud(key) {
+      const localDB = readLocalDB();
+      if (!CLOUD_API_URL) {
+        return localDB[key] || null;
+      }
+      const res = await fetch(`${CLOUD_API_URL}?user=${encodeURIComponent(key)}`);
+      if (res.status === 404) return null;
+      if (!res.ok) throw new Error("Falha ao consultar nuvem");
+      const data = await res.json();
+      if (data && data.record) {
+        localDB[key] = data.record;
+        writeLocalDB(localDB);
+        return data.record;
+      }
+      return null;
+    }
+
+    async function saveUserToCloud(key, record) {
+      const localDB = readLocalDB();
+      localDB[key] = record;
+      writeLocalDB(localDB);
+
+      if (!CLOUD_API_URL) return;
+      const res = await fetch(`${CLOUD_API_URL}?user=${encodeURIComponent(key)}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(record)
+      });
+      if (!res.ok) throw new Error("Falha ao salvar na nuvem");
+    }
+
+    function setStatus(el, msg, isError = false) {
+      el.textContent = msg;
+      el.className = "status " + (isError ? "err" : "ok");
+    }
+
+    function renderAll() {
+      const totalGastos = userData.gastos.reduce((acc, g) => acc + Number(g.valor || 0), 0);
+      document.getElementById("statGastos").textContent = formatBRL(totalGastos);
+      document.getElementById("statProdutos").textContent = String(userData.produtos.length);
+      document.getElementById("statFuncionarios").textContent = String(userData.funcionarios.length);
+
+      const gastosList = document.getElementById("gastosList");
+      gastosList.innerHTML = userData.gastos.length
+        ? userData.gastos.map((g, i) => `
+            <div class="item">
+              <div><strong>${escapeHtml(g.desc)}</strong> — ${formatBRL(g.valor)}</div>
+              <button class="danger" onclick="removeItem('gastos', ${i})">Excluir</button>
+            </div>
+          `).join("")
+        : `<div class="muted">Nenhum gasto cadastrado ainda.</div>`;
+
+      const produtosList = document.getElementById("produtosList");
+      produtosList.innerHTML = userData.produtos.length
+        ? userData.produtos.map((p, i) => `
+            <div class="item">
+              <div><strong>${escapeHtml(p.nome)}</strong> — Qtd: ${Number(p.qtd)}</div>
+              <button class="danger" onclick="removeItem('produtos', ${i})">Excluir</button>
+            </div>
+          `).join("")
+        : `<div class="muted">Nenhum produto cadastrado ainda.</div>`;
+
+      const funcList = document.getElementById("funcionariosList");
+      funcList.innerHTML = userData.funcionarios.length
+        ? userData.funcionarios.map((f, i) => `
+            <div class="item">
+              <div><strong>${escapeHtml(f.nome)}</strong> <span class="muted">(${escapeHtml(f.cargo)})</span></div>
+              <button class="danger" onclick="removeItem('funcionarios', ${i})">Excluir</button>
+            </div>
+          `).join("")
+        : `<div class="muted">Nenhum funcionário cadastrado ainda.</div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function persistCurrentUser() {
+      if (!currentUser) return;
+      const record = {
+        displayName: currentUser.displayName,
+        gastos: userData.gastos,
+        produtos: userData.produtos,
+        funcionarios: userData.funcionarios
+      };
+      await saveUserToCloud(currentUser.key, record);
+      renderAll();
+    }
+
+    window.removeItem = async function(collection, index) {
+      userData[collection].splice(index, 1);
+      await persistCurrentUser();
+    };
+
+    function enterSession(key, record) {
+      currentUser = { key, displayName: record.displayName };
+      userData = {
+        gastos: Array.isArray(record.gastos) ? record.gastos : [],
+        produtos: Array.isArray(record.produtos) ? record.produtos : [],
+        funcionarios: Array.isArray(record.funcionarios) ? record.funcionarios : []
+      };
+      localStorage.setItem(SESSION_KEY, key);
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("appSection").classList.remove("hidden");
+      document.getElementById("userBar").classList.remove("hidden");
+      document.getElementById("currentUserLabel").textContent = `Conta: ${currentUser.displayName}`;
+      renderAll();
+    }
+
+    // Troca entre abas Entrar / Cadastrar
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
+    const loginForm = document.getElementById("loginForm");
+    const registerForm = document.getElementById("registerForm");
+    const authStatus = document.getElementById("authStatus");
+
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabRegister.classList.remove("active");
+      loginForm.classList.remove("hidden");
+      registerForm.classList.add("hidden");
+      authStatus.textContent = "";
+    });
+
+    tabRegister.addEventListener("click", () => {
+      tabRegister.classList.add("active");
+      tabLogin.classList.remove("active");
+      registerForm.classList.remove("hidden");
+      loginForm.classList.add("hidden");
+      authStatus.textContent = "";
+    });
+
+    // Login pelo nome cadastrado
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const rawName = document.getElementById("loginName").value;
+      const key = normalizeName(rawName);
+      if (!key) return;
+
+      try {
+        setStatus(authStatus, "Buscando cadastro...");
+        const record = await fetchUserFromCloud(key);
+        if (!record) {
+          setStatus(authStatus, "Nome não encontrado. Vá em 'Cadastrar Nome' primeiro.", true);
+          return;
+        }
+        setStatus(authStatus, "");
+        enterSession(key, record);
+      } catch {
+        setStatus(authStatus, "Erro ao conectar. Verifique sua internet ou a URL da API.", true);
+      }
+    });
+
+    // Cadastro zerado pelo nome
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const displayName = document.getElementById("registerName").value.trim().replace(/\s+/g, " ");
+      const key = normalizeName(displayName);
+      if (!key) return;
+
+      try {
+        setStatus(authStatus, "Criando cadastro zerado...");
+        const existing = await fetchUserFromCloud(key);
+        if (existing) {
+          setStatus(authStatus, "Esse nome já está cadastrado. Use a aba 'Entrar'.", true);
+          return;
+        }
+        const newRecord = {
+          displayName,
+          gastos: [],
+          produtos: [],
+          funcionarios: []
+        };
+        await saveUserToCloud(key, newRecord);
+        setStatus(authStatus, "");
+        enterSession(key, newRecord);
+      } catch {
+        setStatus(authStatus, "Erro ao salvar cadastro.", true);
+      }
+    });
+
+    // Sair
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(SESSION_KEY);
+      currentUser = null;
+      userData = { gastos: [], produtos: [], funcionarios: [] };
+      document.getElementById("appSection").classList.add("hidden");
+      document.getElementById("userBar").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+      document.getElementById("loginName").value = "";
+    });
+
+    // Abas internas
+    document.querySelectorAll(".app-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".app-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-panel");
+        document.querySelectorAll(".panel").forEach((p) => p.classList.add("hidden"));
+        document.getElementById(target).classList.remove("hidden");
+      });
+    });
+
+    // Adicionar Gasto
+    document.getElementById("gastoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const desc = document.getElementById("gastoDesc").value.trim();
+      const valor = parseFloat(document.getElementById("gastoValor").value);
+      if (!desc || isNaN(valor)) return;
+      userData.gastos.unshift({ desc, valor });
+      e.target.reset();
+      await persistCurrentUser();
+    });
+
+    // Adicionar Produto
+    document.getElementById("produtoForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("produtoNome").value.trim();
+      const qtd = parseInt(document.getElementById("produtoQtd").value, 10);
+      if (!nome || isNaN(qtd)) return;
+      userData.produtos.unshift({ nome, qtd });
+      e.target.reset();
+      await persistCurrentUser();
+    });
+
+    // Adicionar Funcionário
+    document.getElementById("funcionarioForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nome = document.getElementById("funcNome").value.trim();
+      const cargo = document.getElementById("funcCargo").value.trim();
+      if (!nome || !cargo) return;
+      userData.funcionarios.unshift({ nome, cargo });
+      e.target.reset();
+      await persistCurrentUser();
+    });
+
+    // Restaurar sessão automática se houver
+    (async function init() {
+      const savedKey = localStorage.getItem(SESSION_KEY);
+      if (savedKey) {
+        const record = await fetchUserFromCloud(savedKey);
+        if (record) {
+          enterSession(savedKey, record);
+        }
+      }
+    })();
+  </script>
 </body>
 </html>
